@@ -1,0 +1,13 @@
+*.xcodeproj/
+build/
+DerivedData/
+xcuserdata/
+.DS_Store
+Bonbox/Info.plist
+fastlane/report.xml
+*.ipa
+*.dSYM.zip
+BonboxWidget/Info.plist
+Bonbox/Bonbox.entitlements
+BonboxWidget/BonboxWidget.entitlements
+__pycache__/
