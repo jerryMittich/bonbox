@@ -54,11 +54,6 @@
 "Done" = "Fertig";
 "Receipts" = "Bons";
 "Every receipt at hand" = "Jeder Bon sofort parat";
-"Scan the receipt right after shopping. Thermal paper fades, the picture doesn't." = "Scanne den Bon gleich nach dem Einkauf. Thermopapier verblasst, das Bild nicht.";
-"Bonbox works out when the warranty and guarantee end." = "Bonbox rechnet aus, wann Gewährleistung und Garantie enden.";
-"You get a reminder before a period ends." = "Du wirst erinnert, bevor eine Frist abläuft.";
-"If something breaks, receipt, contact and letter are ready." = "Geht etwas kaputt, sind Bon, Ansprechpartner und Schreiben parat.";
-"Your data stays on your iPhone." = "Deine Daten bleiben auf deinem iPhone.";
 "Get started" = "Los geht's";
 "More" = "Mehr";
 "Note, e.g. box is in the basement" = "Notiz, z. B. Karton steht im Keller";
@@ -144,3 +139,14 @@
 "%lld years, %lld mo. left" = "Noch %1$lld Jahre, %2$lld Mon.";
 "Seller" = "Händler";
 "Manufacturer" = "Hersteller";
+"Scan the receipt right after shopping. Thermal paper fades, the picture doesn't. Shop, date and products are read for you." = "Scanne den Bon gleich nach dem Einkauf. Thermopapier verblasst, das Bild nicht. Händler, Datum und Produkte werden für dich gelesen.";
+"Know how long you are covered" = "Wissen, wie lange du abgesichert bist";
+"The legal warranty is your right against the seller. A guarantee often comes from the manufacturer on top. Bonbox works out when both end." = "Die Gewährleistung hast du gesetzlich gegenüber dem Händler. Oft kommt eine Garantie vom Hersteller dazu. Bonbox rechnet aus, wann beide enden.";
+"Reminded in time, ready to complain" = "Rechtzeitig erinnert, sofort bereit";
+"You get a reminder before a period ends. If something breaks, Bonbox shows who is responsible and writes the letter to go with your receipt." = "Du wirst erinnert, bevor eine Frist abläuft. Geht etwas kaputt, zeigt dir Bonbox, wer zuständig ist, und schreibt den Brief zu deinem Bon.";
+"Your data stays on your iPhone" = "Deine Daten bleiben auf deinem iPhone";
+"No account, no ads, no tracking. Reading receipts works without internet, too." = "Kein Konto, keine Werbung, kein Tracking. Auch das Lesen der Bons klappt ohne Internet.";
+"Welcome to Bonbox" = "Willkommen bei Bonbox";
+"Which language would you like to use?" = "Welche Sprache möchtest du verwenden?";
+"Continue" = "Weiter";
+"Language" = "Sprache";

@@ -20,6 +20,8 @@ struct WidgetSnapshot: Codable, Equatable {
 
     /// Items still covered, the next to end first.
     var items: [Item]
+    /// The language chosen in the app, which the widget can't know otherwise.
+    var language: AppLanguage?
 
     /// Items still covered on a day (the snapshot may be a few days old).
     func covered(on now: Date) -> [Item] {

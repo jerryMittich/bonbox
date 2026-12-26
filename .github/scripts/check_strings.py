@@ -1,8 +1,8 @@
-"""Checks that every text in the Swift sources has a German and an Italian translation.
+"""Checks that every text in the Swift sources is in all three languages.
 
     python3 .github/scripts/check_strings.py
 
-Finds literals in String(localized:) and in the SwiftUI calls that localize them, turns
+Finds literals in L() and in the SwiftUI calls that localize them, turns
 interpolations into %@ / %lld like Xcode does, and compares them with the .strings files.
 """
 import pathlib
@@ -12,12 +12,12 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 # Interpolated integers become %lld, everything else %@.
 INTEGERS = {"days", "months", "years", "rest", "$0", "covered", "infos.count", "soon"}
-CALLS = (r"String\(localized: |Text\(|Label\(|Button\(|Section\(|Toggle\(|Picker\(|TextField\(|LabeledContent\(|"
-         r"DatePicker\(|navigationTitle\(|confirmationDialog\(|alert\(|description\(|feature\(\"[^\"]*\", |"
+CALLS = (r"\bL\(|Text\(|Label\(|Button\(|Section\(|Toggle\(|Picker\(|TextField\(|LabeledContent\(|"
+         r"DatePicker\(|navigationTitle\(|period\(|row\(|title: |text: |confirmationDialog\(|alert\(|description\(|feature\(\"[^\"]*\", |"
          r"case \.\w+: |\? |: ")
 LITERAL = re.compile(r'"((?:[^"\\]|\\\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)|\\.)*)"')
 # Not shown or the same in every language.
-IGNORE = {"Bonbox", "%lld", "%@", "%@: %@", "EUR", "DemoReceipts"}
+IGNORE = {"Bonbox", "%lld", "%@", "%@: %@", "EUR", "DemoReceipts", "Deutsch", "English", "Italiano"}
 
 
 def key(literal):
@@ -54,7 +54,7 @@ def main():
     if "--list" in sys.argv:
         print("\n".join(keys))
         return 0
-    for language in ("de", "it"):
+    for language in ("en", "de", "it"):
         strings = table(language)
         errors += [f"{language}: missing {k!r} ({where})" for k, where in keys.items() if k not in strings]
         errors += [f"{language}: unused {k!r}" for k in strings if k not in keys]

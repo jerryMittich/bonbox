@@ -4,6 +4,7 @@ Bonbox is a SwiftUI app that keeps your receipts and knows when a warranty ends.
 
 ## Features
 
+- **Introduction**: at the first start you choose the language, then four pages explain the app. The language can be changed later in the settings and also applies to widgets and reminders.
 - **Scan**: Apple's document camera, photos, or PDF invoices. Shop, date and products are read on the device (Vision) and only suggested; empty fields are filled, typed ones are left alone.
 - **Several products per receipt**: each gets its own entry and shares the picture.
 - **Two periods**: legal warranty (seller, 2 years by default) and voluntary guarantee (usually the manufacturer), each with its remaining time.
@@ -38,6 +39,6 @@ xcodegen generate
 open Bonbox.xcodeproj
 ```
 
-Every push builds the app and runs the tests on GitHub Actions. New texts need a German and an Italian translation in `Shared/*.lproj`; `.github/scripts/check_strings.py` reports missing ones.
+Every push builds the app and runs the tests on GitHub Actions. In code, write texts as SwiftUI literals or with `L("…")`, never `String(localized:)`, so they follow the chosen language. New texts need an entry in all three `Shared/*.lproj` tables; `.github/scripts/check_strings.py` reports missing ones.
 
 TestFlight without a Mac (in German): [docs/TESTFLIGHT.md](docs/TESTFLIGHT.md). Store texts and checklist (in German): [docs/APP_STORE.md](docs/APP_STORE.md).

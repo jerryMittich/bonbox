@@ -305,11 +305,11 @@ struct PurchaseForm: View {
     private func save() {
         let filled = products.filter { !$0.isEmpty }
         guard !filled.isEmpty, filled.allSatisfy({ !$0.name.trimmingCharacters(in: .whitespaces).isEmpty }) else {
-            problem = String(localized: "Give every product a name.")
+            problem = L("Give every product a name.")
             return
         }
         guard filled.allSatisfy({ $0.price.isEmpty || Formatters.amount(from: $0.price) != nil }) else {
-            problem = String(localized: "One of the prices is not a number.")
+            problem = L("One of the prices is not a number.")
             return
         }
         var written: [String] = []
@@ -339,7 +339,7 @@ struct PurchaseForm: View {
         } catch {
             context.rollback()
             PhotoStore.deleteUnused(written, in: context)
-            problem = String(localized: "Saving didn't work. Is there enough free storage?")
+            problem = L("Saving didn't work. Is there enough free storage?")
         }
     }
 }

@@ -28,8 +28,8 @@ enum ReminderPlan {
                     result.append(Reminder(
                         id: "\(purchase.id.uuidString)-\(coverage.kind.rawValue)-\(days)",
                         purchaseID: purchase.id,
-                        title: String(localized: "\(purchase.name): \(coverage.kind.title) ends in \(days) days"),
-                        body: String(localized: "Check now whether everything still works. After \(Formatters.date(coverage.end)) this cover is gone."),
+                        title: L("\(purchase.name): \(coverage.kind.title) ends in \(days) days"),
+                        body: L("Check now whether everything still works. After \(Formatters.date(coverage.end)) this cover is gone."),
                         fireDate: fire))
                 }
             }

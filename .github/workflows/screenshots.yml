@@ -108,6 +108,17 @@ jobs:
             shoot "$1" "$2" 4-scan     14 -demoForm
             shoot "$1" "$2" 5-settings  8 -demoTab 1
           done
+          for page in 0 1 2 3 4; do
+            shoot de de_DE "intro-$page" 8 -demoIntro "$page"
+          done
+          # Started in English, then switched in the app: everything must be Italian.
+          for page in 0 1; do
+            shoot en en_US "switched-intro-$page" 8 -demoIntro "$page" -demoLanguage it
+          done
+          shoot en en_US switched-receipts 8 -demoTab 0 -demoLanguage it
+          shoot en en_US switched-product 8 -demoDetail -demoLanguage it
+          shoot en en_US switched-claim 10 -demoClaim -demoLanguage it
+          shoot en en_US switched-settings 8 -demoTab 1 -demoLanguage it
           # Dark mode, only to check it.
           xcrun simctl ui "$UDID" appearance dark
           shoot de de_DE dark-receipts 8 -demoTab 0

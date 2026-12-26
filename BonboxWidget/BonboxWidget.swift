@@ -12,6 +12,7 @@ struct DeadlinesWidget: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: WidgetSnapshot.widgetKind, provider: DeadlinesProvider()) { entry in
             DeadlinesView(entry: entry)
+                .environment(\.locale, AppLanguage.current.locale)
                 .containerBackground(for: .widget) { WidgetBackground() }
         }
         .configurationDisplayName("Bonbox")
@@ -35,9 +36,16 @@ struct DeadlinesProvider: TimelineProvider {
                                        start: calendar.date(byAdding: .month, value: -sinceMonths, to: now) ?? now,
                                        end: calendar.date(byAdding: .day, value: inDays, to: now) ?? now)
         }
-        return [item(String(localized: "Coffee machine"), .statutory, sinceMonths: 23, inDays: 36),
-                item(String(localized: "Headphones"), .statutory, sinceMonths: 9, inDays: 440),
-                item(String(localized: "Washing machine"), .guarantee, sinceMonths: 14, inDays: 1400)]
+        return [item(L("Coffee machine"), .statutory, sinceMonths: 23, inDays: 36),
+                item(L("Headphones"), .statutory, sinceMonths: 9, inDays: 440),
+                item(L("Washing machine"), .guarantee, sinceMonths: 14, inDays: 1400)]
+    }
+
+    /// Loads the list and switches to the language of the app.
+    private static func load() -> WidgetSnapshot {
+        let snapshot = WidgetSnapshot.load() ?? WidgetSnapshot(items: [])
+        if let language = snapshot.language { LanguageStore.shared.current = language }
+        return snapshot
     }
 
     func placeholder(in context: Context) -> DeadlinesEntry {
@@ -45,13 +53,14 @@ struct DeadlinesProvider: TimelineProvider {
     }
 
     func getSnapshot(in context: Context, completion: @escaping (DeadlinesEntry) -> Void) {
-        let items = context.isPreview ? Self.sample(.now) : WidgetSnapshot.load()?.covered(on: .now) ?? []
+        let snapshot = Self.load()
+        let items = context.isPreview ? Self.sample(.now) : snapshot.covered(on: .now)
         completion(DeadlinesEntry(date: .now, items: items))
     }
 
     /// The remaining days change at midnight.
     func getTimeline(in context: Context, completion: @escaping (Timeline<DeadlinesEntry>) -> Void) {
-        let snapshot = WidgetSnapshot.load() ?? WidgetSnapshot(items: [])
+        let snapshot = Self.load()
         let calendar = Calendar.current
         let today = calendar.startOfDay(for: .now)
         let days = [Date.now] + (1...7).compactMap { calendar.date(byAdding: .day, value: $0, to: today) }

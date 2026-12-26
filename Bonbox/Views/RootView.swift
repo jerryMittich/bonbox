@@ -9,14 +9,14 @@ struct RootView: View {
     private let router = Router.shared
 
     var body: some View {
-        TabView(selection: $tab) {
-            ReceiptsView()
-                .tabItem { Label("Receipts", systemImage: "scroll.fill") }
-                .tag(0)
-            SettingsView()
-                .tabItem { Label("Settings", systemImage: "gearshape") }
-                .tag(1)
+        Group {
+            if hasOnboarded && DemoMode.introPage == nil {
+                tabs
+            } else {
+                OnboardingView { withAnimation { hasOnboarded = true } }
+            }
         }
+        .environment(\.locale, AppLanguage.current.locale)
         .onOpenURL { router.open($0) }
         .onChange(of: router.requested) { _, id in
             if id != nil { tab = 0 }
@@ -26,8 +26,16 @@ struct RootView: View {
             // Schedules reminders that did not fit before, and drops expired items from the widget.
             if phase == .active { Library.refresh(context) }
         }
-        .fullScreenCover(isPresented: Binding(get: { !hasOnboarded }, set: { hasOnboarded = !$0 })) {
-            OnboardingView { hasOnboarded = true }
+    }
+
+    private var tabs: some View {
+        TabView(selection: $tab) {
+            ReceiptsView()
+                .tabItem { Label("Receipts", systemImage: "scroll.fill") }
+                .tag(0)
+            SettingsView()
+                .tabItem { Label("Settings", systemImage: "gearshape") }
+                .tag(1)
         }
     }
 }

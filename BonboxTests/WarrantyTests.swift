@@ -133,6 +133,28 @@ final class WarrantyTests: XCTestCase {
         XCTAssertTrue(csv.contains("\"TV; \"\"big\"\"\";'=1+1;"), csv)
     }
 
+    // MARK: Language
+
+    func testChosenLanguageAppliesAtOnce() {
+        let before = AppLanguage.current
+        defer { LanguageStore.shared.current = before }
+        let days = 5
+        for (language, receipts, left) in [(AppLanguage.de, "Bons", "Noch 5 Tage"), (.it, "Scontrini", "Ancora 5 giorni"),
+                                           (.en, "Receipts", "5 days left")] {
+            LanguageStore.shared.current = language
+            XCTAssertEqual(L("Receipts"), receipts)
+            XCTAssertEqual(L("\(days) days left"), left)
+            XCTAssertEqual(language.locale.language.languageCode?.identifier, language.rawValue)
+        }
+    }
+
+    func testWidgetLearnsTheLanguage() throws {
+        let snapshot = WidgetSnapshot(items: [], language: .it)
+        XCTAssertEqual(try JSONDecoder().decode(WidgetSnapshot.self, from: JSONEncoder().encode(snapshot)), snapshot)
+        // Written by a version without a language.
+        XCTAssertNil(try JSONDecoder().decode(WidgetSnapshot.self, from: Data(#"{"items":[]}"#.utf8)).language)
+    }
+
     // MARK: Storage
 
     @MainActor

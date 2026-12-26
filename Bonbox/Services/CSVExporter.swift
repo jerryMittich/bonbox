@@ -2,10 +2,10 @@ import Foundation
 
 enum CSVExporter {
     static func csv(_ purchases: [PurchaseInfo]) -> String {
-        let header = [String(localized: "Product"), String(localized: "Shop"), String(localized: "Bought on"),
-                      String(localized: "Price"), String(localized: "Currency"),
-                      String(localized: "Legal warranty until"), String(localized: "Guarantee until"),
-                      String(localized: "Guarantor"), String(localized: "Serial or order number"), String(localized: "Note")]
+        let header = [L("Product"), L("Shop"), L("Bought on"),
+                      L("Price"), L("Currency"),
+                      L("Legal warranty until"), L("Guarantee until"),
+                      L("Guarantor"), L("Serial or order number"), L("Note")]
         let rows = purchases.sorted { $0.date > $1.date }.map { purchase -> [String] in
             let covers = purchase.coverages()
             func end(_ kind: CoverageKind) -> String {

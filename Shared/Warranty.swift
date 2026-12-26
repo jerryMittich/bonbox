@@ -9,8 +9,8 @@ enum CoverageKind: String, Codable, Hashable {
 
     var title: String {
         switch self {
-        case .statutory: String(localized: "Legal warranty")
-        case .guarantee: String(localized: "Guarantee")
+        case .statutory: L("Legal warranty")
+        case .guarantee: L("Guarantee")
         }
     }
 }
@@ -100,13 +100,13 @@ struct PurchaseInfo: Identifiable, Hashable {
             let extra = repaired && Warranty.repairExtends(purchase: date, calendar: calendar)
                 ? Warranty.repairExtensionMonths : 0
             result.append(Coverage(kind: .statutory,
-                                   provider: shop.isEmpty ? String(localized: "Seller") : shop,
+                                   provider: shop.isEmpty ? L("Seller") : shop,
                                    start: start,
                                    end: Warranty.end(of: start, months: statutoryMonths + extra, calendar: calendar)))
         }
         if guaranteeMonths > 0 {
             result.append(Coverage(kind: .guarantee,
-                                   provider: guarantor.isEmpty ? String(localized: "Manufacturer") : guarantor,
+                                   provider: guarantor.isEmpty ? L("Manufacturer") : guarantor,
                                    start: start,
                                    end: Warranty.end(of: start, months: guaranteeMonths, calendar: calendar)))
         }

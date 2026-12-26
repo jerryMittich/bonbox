@@ -41,6 +41,15 @@ struct SettingsView: View {
                     Text("Bonbox reminds you a second time 3 days before the end.")
                 }
 
+                Section {
+                    Picker("Language", selection: Binding(get: { AppLanguage.current }, set: { language in
+                        AppSettings.choose(language)
+                        Library.refresh(context)
+                    })) {
+                        ForEach(AppLanguage.allCases) { Text(verbatim: $0.name).tag($0) }
+                    }
+                }
+
                 Section("Complaint letter") {
                     TextField("Your name", text: $sender).textContentType(.name)
                 }

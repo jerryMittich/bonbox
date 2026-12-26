@@ -11,6 +11,14 @@ enum AppSettings {
         static let hasOnboarded = "hasOnboarded"
     }
 
+    /// Changes the language at once. iOS keeps the same setting for the next start, so its own
+    /// screens (scanner, share sheet) follow then, and the iOS Settings show the choice too.
+    static func choose(_ language: AppLanguage) {
+        LanguageStore.shared.current = language
+        guard !DemoMode.isActive else { return }
+        UserDefaults.standard.set([language.rawValue], forKey: "AppleLanguages")
+    }
+
     static let reminderChoices = [14, 30, 60, 90]
 
     static func registerDefaults() {

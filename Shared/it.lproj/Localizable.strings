@@ -54,11 +54,6 @@
 "Done" = "Fine";
 "Receipts" = "Scontrini";
 "Every receipt at hand" = "Ogni scontrino a portata di mano";
-"Scan the receipt right after shopping. Thermal paper fades, the picture doesn't." = "Scansiona lo scontrino subito dopo l'acquisto. La carta termica sbiadisce, l'immagine no.";
-"Bonbox works out when the warranty and guarantee end." = "Bonbox calcola quando scadono garanzia legale e aggiuntiva.";
-"You get a reminder before a period ends." = "Ricevi un promemoria prima di ogni scadenza.";
-"If something breaks, receipt, contact and letter are ready." = "Se qualcosa si rompe, scontrino, contatto e lettera sono pronti.";
-"Your data stays on your iPhone." = "I tuoi dati restano sul tuo iPhone.";
 "Get started" = "Inizia";
 "More" = "Altro";
 "Note, e.g. box is in the basement" = "Nota, ad es. scatola in cantina";
@@ -144,3 +139,14 @@
 "%lld years, %lld mo. left" = "Ancora %1$lld anni, %2$lld mesi";
 "Seller" = "Venditore";
 "Manufacturer" = "Produttore";
+"Scan the receipt right after shopping. Thermal paper fades, the picture doesn't. Shop, date and products are read for you." = "Scansiona lo scontrino subito dopo l'acquisto. La carta termica sbiadisce, l'immagine no. Negozio, data e prodotti vengono letti per te.";
+"Know how long you are covered" = "Sai fino a quando sei coperto";
+"The legal warranty is your right against the seller. A guarantee often comes from the manufacturer on top. Bonbox works out when both end." = "La garanzia legale è un tuo diritto verso il venditore. Spesso il produttore ne offre una aggiuntiva. Bonbox calcola quando scadono entrambe.";
+"Reminded in time, ready to complain" = "Avvisato in tempo, pronto al reclamo";
+"You get a reminder before a period ends. If something breaks, Bonbox shows who is responsible and writes the letter to go with your receipt." = "Ricevi un promemoria prima di ogni scadenza. Se qualcosa si rompe, Bonbox ti dice a chi rivolgerti e scrive la lettera da inviare con lo scontrino.";
+"Your data stays on your iPhone" = "I tuoi dati restano sul tuo iPhone";
+"No account, no ads, no tracking. Reading receipts works without internet, too." = "Nessun account, niente pubblicità, nessun tracciamento. Anche la lettura degli scontrini funziona senza internet.";
+"Welcome to Bonbox" = "Benvenuto in Bonbox";
+"Which language would you like to use?" = "Quale lingua vuoi usare?";
+"Continue" = "Continua";
+"Language" = "Lingua";

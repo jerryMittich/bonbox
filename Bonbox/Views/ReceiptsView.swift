@@ -97,8 +97,8 @@ struct ReceiptsView: View {
         let states = infos.map { $0.status() }
         let covered = states.filter { $0 != .expired }.count
         let soon = states.filter { $0 == .soon }.count
-        let first = String(localized: "\(covered) of \(infos.count) still covered")
-        return soon == 0 ? first : first + " · " + String(localized: "\(soon) ending soon")
+        let first = L("\(covered) of \(infos.count) still covered")
+        return soon == 0 ? first : first + " · " + L("\(soon) ending soon")
     }
 }
 

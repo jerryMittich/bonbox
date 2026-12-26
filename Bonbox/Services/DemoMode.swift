@@ -6,6 +6,8 @@ import UIKit
 ///
 /// - `-demoTab N` opens tab N (0 Receipts, 1 Settings).
 /// - `-demoDetail` opens the first product, `-demoClaim` its claim sheet as well.
+/// - `-demoIntro N` opens page N of the introduction, `-demoLanguage it` switches the language
+///   like a tap on it would.
 /// - `-demoForm` opens the form for a new receipt and reads a sample receipt.
 ///
 /// Demo data lives in memory only, so the real store is never touched.
@@ -23,6 +25,7 @@ enum DemoMode {
     }
 
     static var initialTab: Int { isActive ? UserDefaults.standard.integer(forKey: "demoTab") : 0 }
+    static let introPage: Int? = has("-demoIntro") ? UserDefaults.standard.integer(forKey: "demoIntro") : nil
     static var opensForm: Bool { has("-demoForm") }
     static var opensClaim: Bool { has("-demoClaim") }
     static var initialPath: [UUID] { has("-demoDetail") || opensClaim ? [mainID] : [] }
@@ -43,6 +46,9 @@ enum DemoMode {
     }
 
     static func seed(_ container: ModelContainer, now: Date = .now) {
+        if let language = UserDefaults.standard.string(forKey: "demoLanguage").flatMap(AppLanguage.init(rawValue:)) {
+            LanguageStore.shared.current = language
+        }
         let context = ModelContext(container)
         let text = Texts.current
         func day(_ months: Int, _ days: Int) -> Date {
@@ -94,14 +100,14 @@ enum DemoMode {
         var drill, coffee, washer, headphones, kettle, battery, maker, dateLabel, total: String
 
         static var current: Texts {
-            switch Locale.preferredLanguages.first?.prefix(2) {
-            case "de": Texts(drill: "Akkuschrauber", coffee: "Kaffeemaschine", washer: "Waschmaschine",
+            switch AppLanguage.current {
+            case .de: Texts(drill: "Akkuschrauber", coffee: "Kaffeemaschine", washer: "Waschmaschine",
                              headphones: "Kopfhörer", kettle: "Wasserkocher", battery: "Batterien",
                              maker: "Muster Tools", dateLabel: "Datum", total: "SUMME")
-            case "it": Texts(drill: "Avvitatore", coffee: "Macchina caffè", washer: "Lavatrice",
+            case .it: Texts(drill: "Avvitatore", coffee: "Macchina caffè", washer: "Lavatrice",
                              headphones: "Cuffie", kettle: "Bollitore", battery: "Batterie",
                              maker: "Muster Tools", dateLabel: "Data", total: "TOTALE")
-            default: Texts(drill: "Cordless drill", coffee: "Coffee machine", washer: "Washing machine",
+            case .en: Texts(drill: "Cordless drill", coffee: "Coffee machine", washer: "Washing machine",
                            headphones: "Headphones", kettle: "Kettle", battery: "Batteries",
                            maker: "Muster Tools", dateLabel: "Date", total: "TOTAL")
             }

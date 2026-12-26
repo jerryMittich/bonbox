@@ -51,7 +51,7 @@ enum Library {
             return WidgetSnapshot.Item(id: info.id, name: info.name, kind: cover.kind, start: cover.start, end: cover.end)
         }
         // Enough for the medium widget even after some have run out.
-        return WidgetSnapshot(items: Array(items.prefix(20)))
+        return WidgetSnapshot(items: Array(items.prefix(20)), language: .current)
     }
 
     private static func find(_ id: UUID, in context: ModelContext) -> Purchase? {

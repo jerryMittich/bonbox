@@ -98,7 +98,7 @@ Alle Fragen „Keine“ bzw. „Nein“ → **4+**.
 
 ```
 Bonbox stores receipts and shows when the legal warranty or a guarantee ends. No login is needed.
-- Tap "Get started", then + and "Scan receipt" (camera), "Choose photo" or "Choose PDF or file".
+- Choose a language, go through the introduction and tap "Get started". Then tap + and "Scan receipt" (camera), "Choose photo" or "Choose PDF or file".
 - Check the suggested details and tap Save. Then allow notifications.
 - Open the product and tap "Something broken?" for the guidance and the letter.
 - Widget "Bonbox" on the Home Screen and Lock Screen.
