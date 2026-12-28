@@ -226,7 +226,7 @@ private struct SampleReminder: View {
                 Text(verbatim: L("Coffee machine")).font(.headline)
                 Text(verbatim: Formatters.remaining(until: Calendar.current.date(byAdding: .day, value: 30, to: .now) ?? .now))
             }
-            card("envelope.fill", .accentColor) {
+            card("envelope.fill", Theme.cobalt) {
                 Text("Complaint letter").font(.headline)
                 Text("Send letter with receipt")
             }

@@ -153,6 +153,8 @@ jobs:
           # Dark mode, only to check it.
           xcrun simctl ui "$UDID" appearance dark
           shoot de de_DE dark-receipts 8 -demoTab 0
+          shoot de de_DE dark-product 8 -demoDetail
+          shoot de de_DE dark-intro 8 -demoIntro 3
           sips -g pixelWidth -g pixelHeight -g hasAlpha screenshots/de/1-receipts.jpg
           exit "$FAILED"
 

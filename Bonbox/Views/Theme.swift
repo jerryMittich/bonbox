@@ -60,13 +60,14 @@ extension View {
         }
     }
 
-    /// Prominent glass button (primary actions).
+    /// Prominent glass button (primary actions). Always the dark blue: white on the light blue
+    /// of dark mode would be hard to read.
     @ViewBuilder
     func prominentButton() -> some View {
         if #available(iOS 26.0, *) {
-            self.buttonStyle(.glassProminent)
+            self.buttonStyle(.glassProminent).tint(Theme.cobalt)
         } else {
-            self.buttonStyle(.borderedProminent)
+            self.buttonStyle(.borderedProminent).tint(Theme.cobalt)
         }
     }
 
