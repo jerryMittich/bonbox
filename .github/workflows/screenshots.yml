@@ -11,6 +11,7 @@ on:
     paths:
       - .github/workflows/screenshots.yml
       - Bonbox/Services/DemoMode.swift
+      - Bonbox/Views/OnboardingView.swift
 
 permissions:
   contents: write

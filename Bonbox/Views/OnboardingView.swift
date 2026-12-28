@@ -40,7 +40,7 @@ struct OnboardingView: View {
     // MARK: Language
 
     private var languagePage: some View {
-        IntroPage(title: "Welcome to Bonbox", text: "Which language would you like to use?") {
+        IntroPage(title: "Welcome to Bonbox", text: "Which language would you like to use?", pictureHeight: 150) {
             IntroSymbol(name: "scroll.fill")
         } more: {
             VStack(spacing: 12) {
@@ -105,6 +105,8 @@ struct OnboardingView: View {
 private struct IntroPage<Picture: View, More: View>: View {
     var title: LocalizedStringKey
     var text: LocalizedStringKey
+    /// Lower on the first page, so all languages are visible without scrolling.
+    var pictureHeight: CGFloat = 260
     @ViewBuilder var picture: Picture
     @ViewBuilder var more: More
 
@@ -112,7 +114,7 @@ private struct IntroPage<Picture: View, More: View>: View {
         ScrollView {
             VStack(spacing: 20) {
                 picture
-                    .frame(maxWidth: .infinity, minHeight: 260)
+                    .frame(maxWidth: .infinity, minHeight: pictureHeight)
                     .accessibilityHidden(true)
                 Text(title)
                     .font(.largeTitle.bold())
