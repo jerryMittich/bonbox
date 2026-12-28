@@ -19,6 +19,7 @@ jobs:
   screenshots:
     # Xcode 27 (iOS 27 SDK) has its own runner image label.
     runs-on: xcode-27
+    timeout-minutes: 60
     env:
       BUNDLE_ID: app.ivelo.bonbox
       TZ: Europe/Rome
@@ -69,7 +70,25 @@ jobs:
             --batteryState charged --batteryLevel 100
 
       - name: Take screenshots
+        timeout-minutes: 35
         run: |
+          mkdir -p screenshots
+          FAILED=0
+          # Nothing here may hang: a stuck simulator command ends after the given seconds.
+          limit() { perl -e 'alarm shift; exec @ARGV' "$@"; }
+          # Notes CPU and memory of the app, and what it is doing if it is busy without a reason.
+          diagnose() {
+            local pid cpu rss
+            pid=$(pgrep -f 'Bonbox.app/Bonbox' | head -1 || true)
+            if [ -z "$pid" ]; then echo "$1: app is not running" >> screenshots/log.txt; return 0; fi
+            read -r cpu rss <<< "$(ps -o %cpu=,rss= -p "$pid" || true)"
+            echo "$1: cpu $cpu %, $((${rss:-0} / 1024)) MB" >> screenshots/log.txt
+            if [ "${cpu%.*}" -gt 60 ] || [ "${rss:-0}" -gt 1500000 ]; then
+              limit 40 sample "$pid" 2 -file "$RUNNER_TEMP/sample.txt" >/dev/null 2>&1 || true
+              grep -E 'Bonbox|SwiftUI|SwiftData' "$RUNNER_TEMP/sample.txt" | cut -c1-220 | head -120 >> screenshots/log.txt || true
+              kill -9 "$pid" || true
+            fi
+          }
           shoot() {  # language locale file wait args...
             local lang=$1 locale=$2 file=$3 wait=$4; shift 4
             local out="screenshots/$lang/$file.jpg" attempt
@@ -77,13 +96,18 @@ jobs:
             for attempt in 1 2 3; do
               # Quit first and give SpringBoard a moment; relaunching right away sometimes
               # left the Home Screen in the shot.
-              xcrun simctl terminate "$UDID" "$BUNDLE_ID" 2>/dev/null || true
+              limit 30 xcrun simctl terminate "$UDID" "$BUNDLE_ID" 2>/dev/null || true
               rm -f "$FOREGROUND_MARK"
               sleep 2
-              SIMCTL_CHILD_TZ="$TZ" xcrun simctl launch "$UDID" "$BUNDLE_ID" \
-                -demoMode -hasOnboarded YES -AppleLanguages "($lang)" -AppleLocale "$locale" "$@"
+              SIMCTL_CHILD_TZ="$TZ" limit 90 xcrun simctl launch "$UDID" "$BUNDLE_ID" \
+                -demoMode -hasOnboarded YES -AppleLanguages "($lang)" -AppleLocale "$locale" "$@" \
+                || echo "$lang/$file: launch failed or timed out" >> screenshots/log.txt
               sleep "$wait"
-              xcrun simctl io "$UDID" screenshot "$RUNNER_TEMP/shot.png"
+              rm -f "$RUNNER_TEMP/shot.png"
+              limit 60 xcrun simctl io "$UDID" screenshot "$RUNNER_TEMP/shot.png" \
+                || echo "$lang/$file: screenshot failed or timed out" >> screenshots/log.txt
+              diagnose "$lang/$file"
+              [ -f "$RUNNER_TEMP/shot.png" ] || continue
               # JPEG has no alpha channel.
               sips -s format jpeg -s formatOptions best "$RUNNER_TEMP/shot.png" --out "$out" >/dev/null
               # The app must be in front (it marks that itself), and a blank launch screen
@@ -94,12 +118,17 @@ jobs:
               echo "::warning::$out looks blank or shows the Home Screen (attempt $attempt), retrying"
             done
             echo "::error::$out is still wrong after 3 attempts"
-            return 1
+            echo "$lang/$file: WRONG after 3 attempts" >> screenshots/log.txt
+            # Go on with the other screens; the step fails at the end.
+            FAILED=1
           }
           # Warm-up launch: the first start after install is slow.
-          shoot de de_DE warmup 15 -demoTab 0
-          rm screenshots/de/warmup.jpg
+          shoot de de_DE warmup 15 -demoIntro 0
+          rm -f screenshots/de/warmup.jpg
 
+          for page in 0 1 2 3 4; do
+            shoot de de_DE "intro-$page" 8 -demoIntro "$page"
+          done
           for spec in "de de_DE" "en en_US" "it it_IT"; do
             set -- $spec
             shoot "$1" "$2" 1-receipts  8 -demoTab 0
@@ -107,9 +136,6 @@ jobs:
             shoot "$1" "$2" 3-claim    10 -demoClaim
             shoot "$1" "$2" 4-scan     14 -demoForm
             shoot "$1" "$2" 5-settings  8 -demoTab 1
-          done
-          for page in 0 1 2 3 4; do
-            shoot de de_DE "intro-$page" 8 -demoIntro "$page"
           done
           # Started in English, then switched in the app: everything must be Italian.
           for page in 0 1; do
@@ -123,13 +149,16 @@ jobs:
           xcrun simctl ui "$UDID" appearance dark
           shoot de de_DE dark-receipts 8 -demoTab 0
           sips -g pixelWidth -g pixelHeight -g hasAlpha screenshots/de/1-receipts.jpg
+          exit "$FAILED"
 
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: screenshots
           path: screenshots
 
       - name: Publish to the screenshots branch
+        if: always()
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
