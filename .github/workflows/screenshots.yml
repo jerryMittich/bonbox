@@ -22,8 +22,8 @@ concurrency:
 
 jobs:
   screenshots:
-    # Xcode 27 (iOS 27 SDK) has its own runner image label.
-    runs-on: xcode-27
+    # The regular image is easier to get than xcode-27, which stays free for builds and uploads.
+    runs-on: macos-26
     timeout-minutes: 75
     env:
       BUNDLE_ID: app.ivelo.bonbox
