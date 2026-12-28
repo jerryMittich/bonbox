@@ -1,0 +1,13 @@
+de/warmup: cpu 10.2 %, 272 MB
+de/intro-0: launch failed or timed out
+de/intro-0: screenshot failed or timed out
+de/intro-0: app is not running
+de/intro-0: launch failed or timed out
+de/intro-0: screenshot failed or timed out
+de/intro-0: app is not running
+de/intro-0: cpu 0.0 %, 268 MB
+de/intro-1: cpu 0.0 %, 90 MB
+de/intro-1: launch failed or timed out
+de/intro-1: screenshot failed or timed out
+de/intro-1: app is not running
+de/intro-1: launch failed or timed out
