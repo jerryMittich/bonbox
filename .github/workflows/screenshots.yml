@@ -15,6 +15,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: screenshots
+  cancel-in-progress: true
+
 jobs:
   screenshots:
     # Xcode 27 (iOS 27 SDK) has its own runner image label.
